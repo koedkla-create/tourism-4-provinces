@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดต่อเรา</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg,#f0f4ff,#d9efff);
+  color:#222;
+  scroll-behavior: smooth;
+}
+
+/* ---------- Header ---------- */
+header{
+  background: linear-gradient(90deg,#0f6bb8,#38bdf8);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 20px;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  box-shadow:0 3px 10px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+header.scrolled{background:#0b4a80;}
+header img.logo{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  transition: transform 0.3s;
+}
+header img.logo:hover{transform: rotate(360deg);}
+header h2{
+  flex:1;
+  text-align:center;
+  font-size:22px;
+  font-weight:600;
+}
+.hamburger{
+  cursor:pointer;
+  width:30px;
+  height:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.hamburger span{
+  height:4px;
+  background:white;
+  border-radius:2px;
+  transition:0.3s;
+}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,6px);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px);}
+
+/* ---------- Menu ---------- */
+.nav-menu{
+  display:none;
+  position:absolute;
+  top:65px; right:20px;
+  background:#0f6bb8;
+  border-radius:12px;
+  overflow:hidden;
+  flex-direction:column;
+  transition:0.3s;
+}
+.nav-menu a{
+  padding:12px 25px;
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+  transition:0.3s;
+}
+.nav-menu a:hover{
+  background:#38bdf8;
+  transform:translateX(8px);
+  font-weight:600;
+}
+
+/* ---------- Content ---------- */
+.container{
+  max-width:900px;
+  background:white;
+  padding:40px 30px;
+  margin:120px auto 60px auto;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  transition:0.3s;
+}
+.container:hover{transform: translateY(-5px);}
+
+h1{
+  font-size:28px;
+  margin-bottom:15px;
+  color:#0f6bb8;
+}
+p{
+  font-size:17px;
+  line-height:1.7;
+  margin-bottom:10px;
+}
+ul li{
+  margin-bottom:8px;
+}
+
+/* ---------- Contact Cards ---------- */
+.contact-card{
+  display:flex;
+  align-items:center;
+  background:#f0f8ff;
+  padding:15px 20px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom:15px;
+  transition:0.3s;
+}
+.contact-card:hover{transform: translateX(5px); box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+.contact-card i{
+  font-size:28px;
+  color:#0f6bb8;
+  margin-right:15px;
+}
+
+/* ---------- Credits Cards ---------- */
+.credits{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:15px;
+}
+.credit-card{
+  display:flex;
+  align-items:center;
+  background:#e7f3ff;
+  padding:14px 18px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.credit-card:hover{transform: translateX(5px); box-shadow:0 6px 18px rgba(0,0,0,0.2);}
+.credit-card i{
+  font-size:26px;
+  color:#0f6bb8;
+  background:white;
+  padding:10px;
+  border-radius:50%;
+  margin-right:14px;
+}
+.credit-card h3{
+  font-size:18px;
+  color:#0b4a80;
+  margin-bottom:4px;
+}
+.credit-card p{
+  font-size:14px;
+}
+
+/* ---------- Marquee ---------- */
+.marquee { background:#1f5a6a; color:white; padding:10px 0; overflow:hidden; margin-bottom:30px; }
+
+/* ---------- Scroll to Top ---------- */
+#scrollTopBtn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#0f6bb8;
+  color:white;
+  border:none;
+  padding:12px 15px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+  display:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+#scrollTopBtn:hover{background:#38bdf8; transform: scale(1.1);}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #1877f2;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  opacity: 0.7;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header id="header">
+  <img src="https://scontent.fbkk34-2.fna.fbcdn.net/v/t39.30808-6/569505650_122283034802063090_7535060367364163017_n.jpg" class="logo">
+  <h2>ติดต่อเรา</h2>
+
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+
+  <nav class="nav-menu" id="navMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="history.html">ประวัติ</a>
+    <a href="places.html">สถานที่ท่องเที่ยว</a>
+    <a href="food.html">ร้านอาหาร</a>
+    <a href="contact.html">ติดต่อเรา</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>ติดต่อโฆษณา</h1>
+  <hr style="border:none; height:2px; background:#ddd; margin:10px 0 20px 0;">
+  <p>เว็บไซต์นี้จัดทำขึ้นเพื่อรวบรวมและนำเสนอข้อมูลด้านการท่องเที่ยว ร้านอาหาร และแหล่งท่องเที่ยวที่น่าสนใจของ 4 จังหวัด จาก 4 ภูมิภาคของประเทศไทย 
+  ได้แก่ ภาคเหนือ ภาคกลาง ภาคตะวันออกเฉียงเหนือ และภาคใต้ 
+  โดยมีวัตถุประสงค์เพื่อเป็นแหล่งข้อมูลสำหรับผู้ที่สนใจศึกษา ค้นคว้า หรือวางแผนการท่องเที่ยวภายในประเทศ
+  เนื้อหาภายในเว็บไซต์ประกอบด้วยข้อมูลพื้นฐานของแต่ละจังหวัด ประวัติความเป็นมา แหล่งท่องเที่ยวสำคัญ ร้านอาหารชื่อดัง 
+  รวมถึงภาพประกอบ เพื่อช่วยให้ผู้เข้าชมเว็บไซต์สามารถเข้าใจลักษณะเด่น อัตลักษณ์ และความน่าสนใจของแต่ละพื้นที่ได้อย่างชัดเจนมากยิ่งขึ้น 
+  อีกทั้งยังช่วยส่งเสริมการท่องเที่ยวภายในประเทศ และกระตุ้นให้เกิดความสนใจในการเดินทางท่องเที่ยวในแต่ละภูมิภาค</p>
+
+  <p><strong>บริการของเรา</strong></p>
+  <ul>
+    <li>ประชาสัมพันธ์ธุรกิจท่องเที่ยว ร้านอาหาร และสถานที่ต่าง ๆ</li>
+    <li>เผยแพร่ภาพและบทความประชาสัมพันธ์</li>
+    <li>วางภาพ JPG/PNG ตามตำแหน่งที่ต้องการ</li>
+    <li>เหมาะสำหรับผู้ประกอบการท้องถิ่น</li>
+  </ul>
+
+  <p><strong>ช่องทางติดต่อ:</strong></p>
+
+  <div class="contact-card">
+  <a href="https://www.facebook.com/mngkhl.374835?locale=th_TH" target="_blank" class="contact-link">
+    <i class="fab fa-facebook"></i>
+    <span>Facebook:มงคล ฯ. </span>
+  </a>
+  </div>
+  <div class="contact-card">
+  <a href="https://www.instagram.com/two_.thousandsevennn/" target="_blank" class="contact-link">
+    <i class="fab fa-instagram"></i>
+    <span>instagram: two_.thousandsevennn </span>
+  </a>
+  </div>
+  <div class="contact-card">
+    <i class="fas fa-envelope"></i><span>Email:zserty1663@gmail.com</span>
+  </div>
+  <div class="contact-card">
+    <i class="fas fa-phone-alt"></i><span>โทร: 082-102-5390</span>
+  </div>
+</div>
+
+<!-- ---------- ผู้จัดทำ ---------- -->
+<div class="container">
+  <h1>ผู้จัดทำโครงการ</h1>
+  <hr style="border:none; height:2px; background:#ddd; margin:10px 0 20px 0;">
+  <div class="credits">
+
+    <div class="credit-card">
+      <i class="fas fa-user"></i>
+      <div>
+        <!-- ใส่ข้อมูลคนที่ 1 -->
+        นาย ทักษิณ เกิดกกล้า
+        ปวช.3 สาขา คอมพิวเตอร์ธุรกิจ
+        <!-- <h3>ชื่อ: ....</h3> -->
+        <!-- <p>บทบาท: ....</p> -->
+      </div>
+    </div>
+
+    <div class="credit-card">
+      <i class="fas fa-user"></i>
+      <div>
+        <!-- ใส่ข้อมูลคนที่ 2 -->
+        <!-- <h3>ชื่อ: ....</h3> -->
+        นาย มงคล ตะนนท์
+        ปวช.3 สาขา คอมพิวเตอร์ธุรกิจ
+        <!-- <p>บทบาท: ....</p> -->
+      </div>
+    </div>
+
+    <div class="credit-card">
+      <i class="fas fa-user"></i>
+      <div>
+        <!-- ใส่ข้อมูลคนที่ 3 -->
+        <!-- <h3>ชื่อ: ....</h3> -->
+        นาย เฉลิมราช วงเทเวช
+        ปวช.3 สาขา คอมพิวเตอร์ธุรกิจ
+        <!-- <p>บทบาท: ....</p> -->
+      </div>
+    </div>
+
+    <div class="credit-card">
+      <i class="fas fa-user"></i>
+      <div>
+        <!-- ใส่ข้อมูลคนที่ 4 -->
+        <!-- <h3>ชื่อ: ....</h3> -->
+        นาย เกรียงไกร จันทรวิชัย
+        ปวช.3 สาขา คอมพิวเตอร์ธุรกิจ
+        <!-- <p>บทบาท: ....</p> -->
+      </div>
+    </div>
+
+        <div class="credit-card">
+      <i class="fas fa-user"></i>
+      <div>
+        <!-- ใส่ข้อมูลคนที่ 5 -->
+        นางสาว ณัฐธิดา แสงส่วาง 
+        ปวช.3 สาขา คอมพิวเตอร์ธุรกิจ
+        <!-- <h3>ชื่อ: ....</h3> -->
+        <!-- <p>บทบาท: ....</p> -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="marquee">
+  <marquee behavior="scroll" direction="left" scrollamount="6">
+    ประวัติ 4 จังหวัด — เรียนรู้เรื่องราวความเป็นมาของแต่ละจังหวัด | 
+  เชียงใหม่: เมืองสำคัญของอาณาจักรล้านนา มีประวัติยาวนานกว่า 700 ปี โดดเด่นด้วยวัฒนธรรมล้านนาและเมืองเก่า | 
+  ขอนแก่น: ศูนย์กลางอีสาน ก่อตั้งในสมัยรัตนโกสินทร์ เติบโตจากการค้าและการศึกษา | 
+  ชลบุรี: เมืองชายทะเลและท่าเรือสำคัญ โดดเด่นด้านอุตสาหกรรมและการท่องเที่ยว | 
+  ภูเก็ต: เกาะการค้าดีบุกและเมืองท่านานาชาติ วัฒนธรรมไทย-จีน-มลายู ปัจจุบันเป็นเมืองท่องเที่ยวระดับโลก
+  </marquee>
+</div>
+
+<button id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+function toggleMenu(x){
+  x.classList.toggle("active");
+  const menu = document.getElementById("navMenu");
+  menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+}
+
+window.addEventListener('scroll',()=>{
+  const header = document.getElementById('header');
+  header.classList.toggle('scrolled', window.scrollY>50);
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  scrollBtn.style.display = (window.scrollY>300) ? 'block':'none';
+});
+
+function scrollToTop(){
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>

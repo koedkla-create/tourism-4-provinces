@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โครงการ ปวช.3 - ร้านอาหาร</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Segoe UI",Arial,sans-serif; background:#f0f4f8; color:#333; }
+
+/* ---------- Header ---------- */
+header {
+  background:linear-gradient(90deg,#113743,#1f5a6a); color:#fff;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 20px; position:sticky; top: 0; z-index:1000;
+  box-shadow:0 4px 6px rgba(0,0,0,0.1);
+}
+header img.logo {
+  width:50px; height:50px; border-radius:50%;
+  transition:transform 0.3s;
+}
+header img.logo:hover { transform:rotate(360deg); }
+header h2 {
+  flex:1; text-align:center; font-size:20px;
+}
+header .hamburger {
+  cursor:pointer; width:30px; height:25px;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.hamburger span {
+  height:4px; background:#fff; border-radius:2px; transition:0.4s;
+}
+.hamburger.active span:nth-child(1){ transform:rotate(45deg) translate(5px,5px); }
+.hamburger.active span:nth-child(2){ opacity:0; }
+.hamburger.active span:nth-child(3){ transform:rotate(-45deg) translate(6px,-6px); }
+
+/* ---------- Hero ---------- */
+.hero { position:relative; height:250px; margin-bottom:30px; overflow:hidden; }
+.hero img { width:100%; height:100%; object-fit:cover; filter: brightness(0.6); transition: transform 0.5s; }
+.hero:hover img { transform: scale(1.05); }
+.hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; text-align:center; }
+.hero-text h1 { font-size:28px; text-shadow:2px 2px 6px rgba(0,0,0,0.7);}
+.hero-text p { font-size:16px; margin-top:10px; text-shadow:1px 1px 4px rgba(0,0,0,0.6); }
+
+/* ---------- Navigation ---------- */
+.nav-menu {
+  position:absolute; top:60px; right:20px; background:#113743;
+  border-radius:8px; overflow:hidden; display:none; flex-direction:column;
+  box-shadow:0 4px 8px rgba(0,0,0,0.3);
+}
+.nav-menu a {
+  color:#fff; padding:12px 20px; text-decoration:none;
+  transition:0.3s; font-weight:500;
+}
+.nav-menu a:hover { background:#1f5a6a; transform:translateX(5px); }
+
+/* ---------- Province Section ---------- */
+.page-title { text-align:center; font-size:28px; margin:30px 0 15px; color:#113743; }
+.sub-title { text-align:center; font-size:16px; margin-bottom:40px; color:#555; }
+
+.province-section { width:90%; max-width:1200px; margin:0 auto 60px; }
+.province-section h3 { text-align:center; font-size:24px; margin-bottom:25px; color:#113743; }
+
+.food-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:25px;
+}
+.food-card {
+  background:#fff; padding:15px; border-radius:12px; box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  text-align:center; transition:transform 0.3s;
+}
+.food-card:hover { transform:translateY(-6px); }
+
+.food-card img { width:100%; height:150px; object-fit:cover; border-radius:10px; }
+.food-card h4 { font-size:18px; margin-top:12px; }
+.food-card p { font-size:14px; color:#555; margin:8px 0; }
+.food-card .map-btn {
+  background:#1f5a6a; color:#fff; padding:8px 12px;
+  border-radius:6px; text-decoration:none; font-weight:500; font-size:13px; display:inline-block;
+  transition:0.3s;
+}
+.food-card .map-btn:hover { opacity:0.8; }
+
+/* ---------- Marquee ---------- */
+.marquee { background:#1f5a6a; color:white; padding:10px 0; overflow:hidden; margin-bottom:30px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" class="logo">
+  <h2>โครงการ ปวช.3</h2>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+  <p>MENU</p>
+  <nav class="nav-menu" id="navMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="history.html">ประวัติ</a>
+    <a href="places.html">สถานที่ท่องเที่ยว</a>
+    <a href="food.html">ร้านอาหาร</a>
+    <a href="contact.html">ติดต่อเรา</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" alt="hero image">
+  <div class="hero-text">
+    <h1>ร้านอาหารแนะนำ</h1>
+    <p>แนะนำร้านอาหาร 4 ร้านจาก 4 จังหวัด</p>
+  </div>
+</div>
+
+<!-- เชียงใหม่ -->
+<section class="province-section" id="cm">
+  <h3> เชียงใหม่</h3>
+  <div class="food-grid">
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSy47ZDtQ76SJ48i9j3uyzen395W5b7la7v_kV1QY4Gfvs-TU78M3yCnqOD61TW_XRLmrXwzMRisXR18IHZ61qIT0nrdM4CEqb6Z72KkIUeKk6dMjR1i4GU62ejTkcYXN-3Kk6NH=w408-h306-k-no">
+      <h4>ต๋องเต็มโต๊ะ</h4>
+      <p>บรรยากาศร้านตกแต่งแบบล้านนา นั่งสบาย</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/njWcxrXbmuXoQ5BDA" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSx6x4iXC_la8jBIXX2lXCGoO4SC4SJWm1gZ-Bk89JSgNpHdegPmPENyXV6fqhL09hicsWW54xPhKlrbcqiQFjFnLxCuwKUrwo66ZxnoEKDYuC96TUB6aP-fXIOMM0UeQU-GwOPp=w408-h306-k-no">
+      <h4>ร้านข้าวซอยแม่สาย</h4>
+      <p>ราคาต่อชามมักไม่แพง เป็นตัวเลือกราคาเป็นมิตร</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/eJPV3FUdUj8SA3gn8" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNNmKZ-kO2LP4T_VJjotpEBcq1lLPPvkl0d9oz8=w426-h240-k-no">
+      <h4>Papa Curry</h4>
+      <p>ร้านอาหารแกงกระหรี่ที่นำสูตรจากเมืองโอซาก้า ประเทศญี่ปุ่นและมีการปรับสูตรให้เข้ากับคนไทย</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/vy21tnHrB6PTa6wFA" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSx5L62WpeP2w5ZurWD3FtbI8ZyB1tMY2UReE8cg6YTd-EgM1OVwEE0nd5jRinYTLaE5AafMiCqBg_TGVGfPMa8n11i3IoRoKSNumiW7YbxmilYIiEXdHdo48Tr8vgfGJPNItczoHA=w408-h306-k-no">
+      <h4>ครัวอาจารย์สายหยุด</h4>
+      <p>เมนูมีความหลากหลาย — เน้นอาหารไทยแบบดั้งเดิม/ชาววัง + โบราณ เช่น เมนูปลา</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/LaQHC9VZDKuoi6Ex7" target="_blank"> แผนที่ร้าน</a>
+    </div>
+  </div>
+</section>
+
+<!-- ขอนแก่น -->
+<section class="province-section" id="kk">
+  <h3> ขอนแก่น</h3>
+  <div class="food-grid">
+    <div class="food-card">
+      <img src="https://img.wongnai.com/p/1920x0/2025/10/29/d9149062e5a84237be22d63620b36339.jpg">
+      <h4>บ้านเฮง</h4>
+      <p>ร้านนี้เด่นทั้งเรื่อง “อาหารเช้าไทย-จีน” และ “ของฝากแบบดั้งเดิม</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/jgJKJ2zsPxfghbBR9" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://img.wongnai.com/p/1920x0/deleted/2023/08/29/c4b9037b081644c0b5b4ea95f34a5538.jpg">
+      <h4>หน้าร้านประสิทธิ์โภชนา</h4>
+      <p>ร้านอาหารอีสานเก่าแก่ในขอนแก่นที่ได้รับการคัดเลือกให้ติดใน Michelin Guide</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/B3eWhi857Fb7tmnXA" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://img.wongnai.com/p/1920x0/2019/11/27/b43c1ec3c03249fb823275a211ffe7aa.jpg">
+      <h4>มีกินฟาร์ม MEKIN FARM</h4>
+      <p>อาหารแบบ Farm-to-Table สดจากฟาร์มจริง</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/zJRjhrsXjfLaEWPa7" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://img.wongnai.com/p/192x192/2025/01/26/369ccf8c239c4cc697c610f8cc06fbcc.jpg">
+      <h4>ประไพร</h4>
+      <p>อาหารอีสาน/ไทยแท้ รสชาติจัดจ้าน</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/Bj8exqZWurQU9E6B8" target="_blank"> แผนที่ร้าน</a>
+    </div>
+  </div>
+</section>
+
+<!-- ชลบุรี -->
+<section class="province-section" id="cb">
+  <h3> ชลบุรี</h3>
+  <div class="food-grid">
+    <div class="food-card">
+      <img src="https://img.wongnai.com/p/1920x0/2014/07/25/2c557feee14e439dbdbfb1ae0a632a09.jpg">
+      <h4>มงคลฟาร์ม</h4>
+      <p>ร้านอาหารซีฟู้ดที่มี อาหารทะเลสดใหม่ เช่น ปู กุ้ง ปลา ปลาหมึก และเมนูทำสดตามสั่ง โดยหลายเมนูเป็นเมนูอาหารไทยรสเข้มข้นและรสจัดจ้านตามแบบพื้นบ้านชลบุรี</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/8Cb9cq5cERgGSBSs5" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzG2_Gy3BqWN7UKrBx1kJvamHHu0iW-CaH_zGfO5Ic8Wd9Tf55Mjb7OCzr6XXz7nrId7bEHKKT0q3oGqzja7B17a98leDt1QPJji0yPM7PADd_srw24xCukbkp_KEzO2rIzyfDtzA=w408-h306-k-no">
+      <h4>เจ๊ตุ๊กตาอาหารทะเล</h4>
+      <p>กุ้ง ปู หมึก เน้นๆ</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/24UPrcmsmEgJigYSA" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzJ761uCjonFinMvqrG_xh3DSYtIuZ0n_ptvnBjkqlHLah_PFwB4l8AOMjii_4pwO7YhkE9rhz5TWC-ywijeq2sHZHDo7Lz847lBzPBSrcAC_qTcRcl7lGmk5qZ2s3XV8f6dqkz=w408-h306-k-no">
+      <h4>ครัวต้นทะเล</h4>
+      <p>ต้มยำ ปลานึ่งมะนาว</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/72cJHKAAPE2bcWoZ6" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxOwg5S7piw6edEv6qgKBvkM3Hk4JPD4jE21kxEFrG43xlQfmXQ5RVc3swZHR74FsXrQS-V34dUuMRVAtHjFDfayaovHpkIYPcmNjqjV0CChzZsqqBRg4Pvj0sgZCQJJuSVlK2WRkGazYI=w243-h174-n-k-no-nu">
+      <h4>ตำนานป่า ณ ชลบุรี</h4>
+      <p>บรรยากาศชายหาด</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/WDtyqFgBfEeiccTc9" target="_blank"> แผนที่ร้าน</a>
+    </div>
+  </div>
+</section>
+
+<!-- ภูเก็ต -->
+<section class="province-section" id="pk">
+  <h3> ภูเก็ต</h3>
+  <div class="food-grid">
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSw6GXBhtXDj5aAWfwaav2XKP5X3Zzqm82QnW52j38lrvYkLEDfwW0vpISybT28U8VI3cJYC4sfWrkwFnAJrYUojPdGs13K5oamndpzfZIHD5FNVHK6GwuazBy33oF88aB6YaUcy=w408-h306-k-no">
+      <h4>หมี่ต้นโพธิ์</h4>
+      <p>หมี่ฮกเกี้ยนชื่อดัง</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/xYzNeRBh4Aty1DbAA" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzx9dK2y0Or9FDvZkFrz6Rcz1IxukGoMUcc9NyQ8bKmPqem-A38CsSuaheXAwfZ_sAIOr5YM8LBiszaLmiM_LwwRIbLnHiO0zR9wK0bff7_3XNsYza456cVcu4KnzcnC71xVEQh=w408-h544-k-no">
+      <h4>โอวต้าวบางเหนียว</h4>
+      <p>เมนูพื้นเมืองภูเก็ต</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/awXb24KHyw5deP9P7" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxi_1SyVdtxJNYcc76vD1hJzPzfLMWUea3HIkyIzlidPjEylE-fcoGu5noTlZi4SkSwv7Fb90JOwGzfIuP_o3hExowsaaY78PK8_r341xvb6E3dXS0483kuCKbnC_H8QBpo4_Skb1C8L4E=w513-h240-k-no">
+      <h4>ซีฟู้ดแหลมหิน</h4>
+      <p>อาหารทะเลท้องถิ่น</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/oZAoBztCoyreJ3Ad8" target="_blank"> แผนที่ร้าน</a>
+    </div>
+
+    <div class="food-card">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzDBxOdcw-UDpHfVrgh2qPa0MXrfIzqWeSTW0Nb477IhUESqKzXFugr30hvTolzMFhkbg7vuMqE3v2nlmYUUWK3OvbKhebcr6ZRQBGOwGRj-kt628JYXMPqJqpSNbJA4B7qRgzb=w408-h306-k-no">
+      <h4>ร้านอาหารเรือนไม้ชายน้ำ</h4>
+      <p>บรรยากาศวิถีชาวเล</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/GZfUefukmwvGnfCn9" target="_blank"> แผนที่ร้าน</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <marquee behavior="scroll" direction="left" scrollamount="6">
+    ประวัติ 4 จังหวัด — เรียนรู้เรื่องราวความเป็นมาของแต่ละจังหวัด | 
+  เชียงใหม่: เมืองสำคัญของอาณาจักรล้านนา มีประวัติยาวนานกว่า 700 ปี โดดเด่นด้วยวัฒนธรรมล้านนาและเมืองเก่า | 
+  ขอนแก่น: ศูนย์กลางอีสาน ก่อตั้งในสมัยรัตนโกสินทร์ เติบโตจากการค้าและการศึกษา | 
+  ชลบุรี: เมืองชายทะเลและท่าเรือสำคัญ โดดเด่นด้านอุตสาหกรรมและการท่องเที่ยว | 
+  ภูเก็ต: เกาะการค้าดีบุกและเมืองท่านานาชาติ วัฒนธรรมไทย-จีน-มลายู ปัจจุบันเป็นเมืองท่องเที่ยวระดับโลก
+  </marquee>
+</div>
+
+<script>
+function toggleMenu(x){
+  x.classList.toggle("active");
+  const menu = document.getElementById("navMenu");
+  menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+}
+</script>
+
+<!-- ---------- Image Credits (Floating) ---------- -->
+<footer class="image-credit">
+  <p>
+    เครดิตรูปภาพ: Wongnai, Google Maps, Readme, DMP Food, Blogger และแหล่งอื่น ๆ
+  </p>
+</footer>
+
+<style>
+.image-credit {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background:#113743;
+  color:#fff;
+  text-align:center;
+  padding:8px 5px;
+  font-size:12px;
+  opacity:0.9;
+  z-index: 2000;
+}
+</style>
+
+
+</body>
+</html>

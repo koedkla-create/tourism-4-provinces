@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โครงการ ปวช.3 - สถานที่ท่องเที่ยว</title>
+<style>
+/* ---------- Reset & Body ---------- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #e0f7fa; color:#333; }
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(90deg, #00bcd4, #00796b);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header img.logo { width:50px; height:50px; border-radius:50%; transition: transform 0.3s;}
+header img.logo:hover { transform: rotate(360deg); }
+header h2 { flex:1; text-align:center; font-size:20px; }
+header .hamburger { cursor:pointer; width:30px; height:25px; display:flex; flex-direction:column; justify-content:space-between; }
+.hamburger span { height:4px; background:#fff; border-radius:2px; transition:0.4s; }
+.hamburger.active span:nth-child(1){ transform: rotate(45deg) translate(5px,5px);}
+.hamburger.active span:nth-child(2){ opacity:0;}
+.hamburger.active span:nth-child(3){ transform: rotate(-45deg) translate(6px,-6px);}
+.nav-menu {
+  position:absolute; top:60px; right:20px; background:#00796b; border-radius:8px;
+  overflow:hidden; display:none; flex-direction:column; box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+.nav-menu a {
+  color:white; padding:12px 20px; text-decoration:none; transition:0.3s; font-weight:500;
+}
+.nav-menu a:hover { background:#004d40; transform: translateX(5px); }
+
+/* ---------- Hero ---------- */
+.hero { position:relative; height:300px; margin-bottom:30px; overflow:hidden; }
+.hero img { width:100%; height:100%; object-fit:cover; filter: brightness(0.6); transition: transform 0.5s; }
+.hero:hover img { transform: scale(1.05); }
+.hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; text-align:center; }
+.hero-text h1 { font-size:30px; text-shadow:2px 2px 6px rgba(0,0,0,0.7);}
+.hero-text p { font-size:18px; margin-top:10px; text-shadow:1px 1px 4px rgba(0,0,0,0.6); }
+
+/* ---------- Tourism Cards ---------- */
+.tourism-section { padding:50px 20px; }
+.tourism-section h2 { text-align:center; margin-bottom:30px; color:#00796b; }
+.tourism-container {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:20px;
+}
+.tourism-card {
+  background:white; border-radius:10px; overflow:hidden; box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.tourism-card img { width:100%; height:150px; object-fit:cover; transition: transform 0.3s;}
+.tourism-card h3 { padding:10px; color:#00796b; }
+.tourism-card p { padding:0 10px 10px 10px; font-size:14px; color:#333; }
+.tourism-card:hover { transform: translateY(-10px); box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.tourism-card:hover img { transform: scale(1.05); }
+
+/* ---------- Map Button ---------- */
+.map-button {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #28a745;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  margin: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.map-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ---------- Marquee ---------- */
+.marquee { background:#1f5a6a; color:white; padding:10px 0; overflow:hidden; margin-bottom:30px; }
+
+/* ---------- Scroll Fade-in ---------- */
+.fade-in { opacity:0; transform:translateY(20px); transition:1s ease-out; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* ---------- Scroll to Top ---------- */
+#topBtn {
+  display:none; position:fixed; bottom:30px; right:30px; z-index:99; 
+  background:#00796b; color:white; border:none; padding:10px 15px; border-radius:50%; cursor:pointer; font-size:18px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.2); transition:0.3s;
+}
+#topBtn:hover { background:#004d40; }
+
+
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px){
+  header h2{ font-size:16px;}
+  .hero-text h1{ font-size:22px;}
+  .hero-text p{ font-size:14px;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" alt="logo" class="logo">
+  <h2>โครงการ ปวช.3</h2>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+  <p>MANU</p>
+  <nav class="nav-menu" id="navMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="history.html">ประวัติ</a>
+    <a href="places.html">สถานที่ท่องเที่ยว</a>
+    <a href="food.html">ร้านอาหาร</a>
+    <a href="contact.html">ติดต่อเรา</a>
+  </nav>
+</header>
+
+<div class="hero fade-in">
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" alt="hero image">
+  <div class="hero-text">
+    <h1>เที่ยวสนุกทั่ว 4 จังหวัด</h1>
+    <p>ธรรมชาติ วัฒนธรรม และแลนด์มาร์กเด็ด ๆ</p>
+  </div>
+</div>
+
+<!-- ---------- Tourism Section ---------- -->
+<section class="tourism-section fade-in">
+  <h2>สถานที่ท่องเที่ยวแนะนำ</h2>
+  <div class="tourism-container">
+<!-- ---------- Tourism Section ---------- -->
+
+<!-- ---------- จังหวัด เชียงใหม่ ---------- -->
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/h8LqrVZ6TuVZE7mRA','_blank')">
+  <img src="https://image-tc.galaxy.tf/wijpeg-wrdfdp19l32u4vc3wwergjji/wat-phra-sigh.jpg" alt="วัดพระสิงห์">
+  <h3>วัดพระสิงห์</h3>
+  <p>เชียงใหม่ - วัดเก่าแก่สวยงามใจกลางเมืองเชียงใหม่</p>
+  <a href="https://www.google.com/maps?q=18.7880,98.9817" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/61UgRNh8D75yNPKg8','_blank')">
+  <img src="https://travel.mthai.com/app/uploads/2019/05/1498710820_19818.jpg" alt="ดอยสุเทพ">
+  <h3>ดอยสุเทพ</h3>
+  <p>เชียงใหม่ - จุดชมวิวเมืองเชียงใหม่และวัดพระธาตุดอยสุเทพ</p>
+  <a href="https://www.google.com/maps?q=18.8045,98.9216" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/ApacoerHKyqSspoFA','_blank')">
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/2d/0c/df/vendors-artists-and-food.jpg?w=1200&h=-1&s=1" alt="ไนท์บาซาร์">
+  <h3>ไนท์บาซาร์เชียงใหม่</h3>
+  <p>เชียงใหม่ - แหล่งช็อปปิ้งและของฝากชื่อดัง</p>
+  <a href="https://www.google.com/maps?q=18.7876,98.9986" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/rYUrqBmtHsFCYRRx7','_blank')">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPPHUH-H_CyQ7x0pAJ4F-n3hdUtOLVyl1OAg&s" alt="สวนสาธารณะหนองบวกหาด">
+  <h3>สวนสาธารณะหนองบวกหาด</h3>
+  <p>เชียงใหม่ - พักผ่อนและออกกำลังกายกลางธรรมชาติ</p>
+  <a href="https://www.google.com/maps?q=18.8024,98.9856" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<!-- ---------- จังหวัด ขอนแก่น ---------- -->
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/EEMBvPESjs19XQi26','_blank')">
+  <img src="https://esan108.com/wp-content/uploads/2020/04/image1017_4.jpg" alt="บึงแก่นนคร">
+  <h3>บึงแก่นนคร</h3>
+  <p>ขอนแก่น - สวนสาธารณะใหญ่ เหมาะกับพักผ่อนและถ่ายรูป</p>
+  <a href="https://www.google.com/maps?q=16.4328,102.8267" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/XDtnwf1sPnytKPWE8','_blank')">
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/a1/c3/5b/the-museum.jpg?w=1200&h=-1&s=1" alt="พิพิธภัณฑ์ขอนแก่น">
+  <h3>พิพิธภัณฑ์ขอนแก่น</h3>
+  <p>ขอนแก่น - เรียนรู้วัฒนธรรมและประวัติศาสตร์ท้องถิ่น</p>
+  <a href="https://www.google.com/maps?q=16.4270,102.8295" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/R3NvfMRFUjzzbYnC7','_blank')">
+  <img src="https://files.thailandtourismdirectory.go.th/assets/upload/2018/03/28/20180328812f8494092d52cc3373d93baeb9e966115448.jpg" alt="วัดหนองแวง">
+  <h3>วัดหนองแวง</h3>
+  <p>ขอนแก่น - วัดสวยงามมีเจดีย์สูงและจุดชมวิวเมือง</p>
+  <a href="https://www.google.com/maps?q=16.4321,102.8345" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/rG7MNpPhNn5Lk6Sy9','_blank')">
+  <img src="https://khonkaen.zoothailand.org/images/DSC_0069-2.jpg" alt="สวนสาธารณะขอนแก่น">
+  <h3>สวนสัตว์ขอนแก่น</h3>
+  <p>ขอนแก่น - อยู่บนภูเขา อากาศดี มีจุดชมวิวสวย เป็นสวนสัตว์ที่ใหญ่ที่สุดแห่งหนึ่งในภาคอีสาน</p>
+  <a href="https://www.google.com/maps?q=16.4333,102.8275" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<!-- ---------- จังหวัด ชลบุรี ---------- -->
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/tTiJVuFyT4kaJLL58','_blank')">
+  <img src="https://www.chonburi.go.th/tmp/07ce2ea2d03de9ed0323292156c985d9.png" alt="หาดบางแสน">
+  <h3>หาดบางแสน</h3>
+  <p>ชลบุรี - ชายหาดยอดนิยม กิจกรรมทางน้ำและพักผ่อน</p>
+  <a href="https://www.google.com/maps?q=13.2939,100.9120" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/a8k9Zhj2AMLzCNMD7','_blank')">
+  <img src="https://www.chonburi.go.th/tmp/dc4af31a3ef2de36e455ab3e01109cc6.jpg" alt="เกาะสีชัง">
+  <h3>เกาะสีชัง</h3>
+  <p>ชลบุรี - เกาะท่องเที่ยวสวยงามเงียบสงบและธรรมชาติ</p>
+  <a href="https://www.google.com/maps?q=13.1983,100.8882" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/pXNNYbcf4XGLej5D8','_blank')">
+  <img src="https://img.wongnai.com/p/1920x0/2019/02/16/240785edd2a4413eb171c10fc485fc7a.jpg" alt="ตลาดน้ำสี่ภาค">
+  <h3>ตลาดน้ำสี่ภาค</h3>
+  <p>ชลบุรี - แหล่งช็อปปิ้งของฝากและอาหารไทยพื้นบ้าน</p>
+  <a href="https://www.google.com/maps?q=13.4246,101.0125" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/esHto8VRUWGoo83P6','_blank')">
+  <img src="https://cbtthailand.dasta.or.th/upload-file-api/Resources/RelateAttraction/Images/RAT770187/3.jpeg" alt="อ่างศิลา">
+  <h3>ศูนย์ศึกษาธรรมชาติป่าชายเลน</h3>
+  <p>ชลบุรี - แหล่งเรียนรู้ระบบนิเวศป่าชายเลน ที่เปิดให้เดินชมธรรมชาติบนสะพานไม้ยาว ดูสัตว์ชายเลน เช่น ปลาตีน ปูแสม</p>
+  <a href="https://www.google.com/maps?q=13.3230,100.9150" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<!-- ---------- จังหวัด ภูเก็ต ---------- -->
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/YkuX8G7wVnEwn2nr5','_blank')">
+  <img src="https://www.andamanbeachhotelphuket.com/wp-content/uploads/sites/54/2025/03/Patong-Nightlife.jpg" alt="หาดป่าตอง">
+  <h3>หาดป่าตอง</h3>
+  <p>ภูเก็ต - ชายหาดชื่อดัง กิจกรรมทางน้ำและบรรยากาศสนุกสนาน</p>
+  <a href="https://www.google.com/maps?q=7.8960,98.2978" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/oUD6UiqVeVZLfBzs5','_blank')">
+  <img src="https://www.karoncity.go.th/files/com_travel_checkin/2023-07_b8dcb1513060e7a.jpg" alt="หาดกะรน">
+  <h3>หาดกะรน</h3>
+  <p>ภูเก็ต - ชายหาดสวยและสงบ กิจกรรมทางน้ำหลากหลาย</p>
+  <a href="https://www.google.com/maps?q=7.8412,98.3035" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://www.google.com/maps?q=7.9510,98.2996','_blank')">
+  <img src="https://cbtthailand.dasta.or.th/upload-file-api/Resources/RelateAttraction/Images/RAT830064/2.jpeg" alt="หาดกมลา">
+  <h3>หาดกมลา</h3>
+  <p>ภูเก็ต - ชายหาดเงียบสงบ เหมาะพักผ่อนและครอบครัว</p>
+  <a href="https://maps.app.goo.gl/ZeKN8NmvbAamuN1i8" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+
+<div class="tourism-card" onclick="window.open('https://maps.app.goo.gl/ss8GRWUCV1aEamPb9')">
+  <img src="https://blog.bangkokair.com/wp-content/uploads/2025/05/08_banana-beach-phuket-trip-th.jpg" alt="เกาะพีพี">
+  <h3>เกาะพีพี</h3>
+  <p>ภูเก็ต - แหล่งท่องเที่ยวทางทะเลชื่อดัง ดำน้ำและดินชมวิว</p>
+  <a href="https://www.google.com/maps?q=7.7405,98.7786" target="_blank" class="map-button">ไปยังแผนที่</a>
+</div>
+</section>
+
+<div class="marquee">
+  <marquee behavior="scroll" direction="left" scrollamount="6">
+    ประวัติ 4 จังหวัด — เรียนรู้เรื่องราวความเป็นมาของแต่ละจังหวัด | 
+  เชียงใหม่: เมืองสำคัญของอาณาจักรล้านนา มีประวัติยาวนานกว่า 700 ปี โดดเด่นด้วยวัฒนธรรมล้านนาและเมืองเก่า | 
+  ขอนแก่น: ศูนย์กลางอีสาน ก่อตั้งในสมัยรัตนโกสินทร์ เติบโตจากการค้าและการศึกษา | 
+  ชลบุรี: เมืองชายทะเลและท่าเรือสำคัญ โดดเด่นด้านอุตสาหกรรมและการท่องเที่ยว | 
+  ภูเก็ต: เกาะการค้าดีบุกและเมืองท่านานาชาติ วัฒนธรรมไทย-จีน-มลายู ปัจจุบันเป็นเมืองท่องเที่ยวระดับโลก
+  </marquee>
+</div>
+
+<button onclick="topFunction()" id="topBtn" title="Go to top">↑</button>
+
+<script>
+/* ---------- Hamburger ---------- */
+function toggleMenu(x){
+  x.classList.toggle("active");
+  const menu = document.getElementById("navMenu");
+  menu.style.display = (menu.style.display==='flex') ? 'none':'flex';
+}
+
+/* ---------- Scroll Fade-in ---------- */
+const faders = document.querySelectorAll('.fade-in');
+window.addEventListener('scroll', () => {
+  faders.forEach(fader => {
+    const rect = fader.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50){ fader.classList.add('visible'); }
+  });
+});
+
+/* ---------- Scroll to Top ---------- */
+const topBtn = document.getElementById("topBtn");
+window.onscroll = () => { 
+  topBtn.style.display = (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) ? "block" : "none"; 
+}
+function topFunction(){ window.scrollTo({ top:0, behavior:'smooth'}); }
+</script>
+
+<!-- ---------- Image Credits (Floating + Toggle) ---------- -->
+<div class="image-credit" id="creditBox">
+  <p>
+    เครดิตรูปภาพ: Galaxy.tf, MThai Travel, TripAdvisor, Google Images, Esan108,
+  Thailand Tourism Directory (TAT), ZooThailand, Chonburi.go.th, Wongnai, Dasta,
+  Andaman Beach Hotel Phuket, Karoncity.go.th, Bangkok Airways Blog
+  </p>
+  <button class="close-credit" onclick="closeCredit()">×</button>
+</div>
+
+<!-- ปุ่มสำหรับเปิดเครดิต -->
+<button class="open-credit" id="openCreditBtn" onclick="openCredit()" style="display:none;">
+  เครดิต
+</button>
+
+<style>
+/* กล่องเครดิต */
+.image-credit {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background:#113743;
+  color:#fff;
+  text-align:center;
+  padding:8px 35px 8px 10px;
+  font-size:12px;
+  opacity:0.9;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-credit p {
+  margin: 0;
+}
+
+/* ปุ่มปิด */
+.close-credit {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #113743;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 18px;
+  text-align: center;
+}
+
+.close-credit:hover {
+  background: #ffdddd;
+}
+
+/* ปุ่มเปิดเครดิต */
+.open-credit {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background:#113743;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  font-size:12px;
+  border-radius:8px;
+  cursor:pointer;
+  opacity:0.9;
+  z-index:2000;
+}
+
+.open-credit:hover {
+  opacity: 1;
+}
+</style>
+
+<script>
+function closeCredit() {
+  document.getElementById("creditBox").style.display = "none";
+  document.getElementById("openCreditBtn").style.display = "block";
+}
+
+function openCredit() {
+  document.getElementById("creditBox").style.display = "flex";
+  document.getElementById("openCreditBtn").style.display = "none";
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โครงการ ปวช.3 - ประวัติ</title>
+<style>
+/* ---------- Reset & Body ---------- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #f0f4f8; color:#333; }
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(90deg, #113743, #1f5a6a);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+header img.logo { width:50px; height:50px; border-radius:50%; transition: transform 0.3s;}
+header img.logo:hover { transform: rotate(360deg); }
+header h2 { flex:1; text-align:center; font-size:20px; }
+header .hamburger {
+  cursor:pointer; width:30px; height:25px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.hamburger span { height:4px; background:#fff; border-radius:2px; transition:0.4s; }
+/* Hamburger Animation */
+.hamburger.active span:nth-child(1){ transform: rotate(45deg) translate(5px,5px);}
+.hamburger.active span:nth-child(2){ opacity:0;}
+.hamburger.active span:nth-child(3){ transform: rotate(-45deg) translate(6px,-6px);}
+
+/* ---------- Navigation ---------- */
+.nav-menu {
+  position:absolute; top:60px; right:20px; background:#113743; border-radius:8px;
+  overflow:hidden; display:none; flex-direction:column; box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+.nav-menu a {
+  color:white; padding:12px 20px; text-decoration:none; transition:0.3s; font-weight:500;
+}
+.nav-menu a:hover { background:#1f5a6a; transform: translateX(5px); }
+
+/* ---------- Hero ---------- */
+.hero { position:relative; height:250px; margin-bottom:30px; overflow:hidden; }
+.hero img { width:100%; height:100%; object-fit:cover; filter: brightness(0.6); transition: transform 0.5s; }
+.hero:hover img { transform: scale(1.05); }
+.hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; text-align:center; }
+.hero-text h1 { font-size:28px; text-shadow:2px 2px 6px rgba(0,0,0,0.7);}
+.hero-text p { font-size:16px; margin-top:10px; text-shadow:1px 1px 4px rgba(0,0,0,0.6); }
+
+/* ---------- History Section ---------- */
+.history-section { padding:50px 20px; max-width:1000px; margin:0 auto; }
+.history-section h2 { text-align:center; margin-bottom:30px; color:#113743; }
+.history-card {
+  background:white; border-radius:10px; padding:20px; margin-bottom:20px; 
+  box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s;
+}
+.history-card img { width:100%; height:200px; object-fit:cover; border-radius:10px; margin-bottom:15px; }
+.history-card h3 { color:#113743; margin-bottom:10px; }
+.history-card p { line-height:1.6; }
+
+/* ---------- Marquee ---------- */
+.marquee { background:#1f5a6a; color:white; padding:10px 0; overflow:hidden; margin-bottom:30px; }
+
+/* ---------- Scroll to Top ---------- */
+#topBtn {
+  display:none; position:fixed; bottom:30px; right:30px; z-index:99; 
+  background:#113743; color:white; border:none; padding:10px 15px; border-radius:50%; cursor:pointer; font-size:18px;
+  box-shadow:0 4px 6px rgba(0,0,0,0.2); transition:0.3s;
+}
+#topBtn:hover { background:#1f5a6a; }
+
+/* ---------- Responsive ---------- */
+@media(max-width:768px){
+  header h2{ font-size:16px;}
+  .hero-text h1{ font-size:22px;}
+  .hero-text p{ font-size:14px;}
+}
+
+.card-link{
+  display: block;
+  text-decoration: none;
+  color: initial;
+}
+
+.history-card {
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" alt="logo" class="logo">
+  <h2>โครงการ ปวช.3</h2>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+  <p>MANU</p>
+  <nav class="nav-menu" id="navMenu">
+    <a href="index.html">หน้าแรก</a>
+    <a href="history.html">ประวัติ</a>
+    <a href="places.html">สถานที่ท่องเที่ยว</a>
+    <a href="food.html">ร้านอาหาร</a>
+    <a href="contact.html">ติดต่อเรา</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <img src="https://scontent.fbkk5-5.fna.fbcdn.net/v/t39.30808-6/384267804_6818427374912897_535760393282605416_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF3wOImfs6ixiJjqgiBvUxFBQsRFQ-Jf2cFCxEVD4l_ZxGg1LFL8t80CwXCHuOoOtVwklqeU5P9veJrijiYIzF9&_nc_ohc=wWtQmOWKi8QQ7kNvwELzz9Q&_nc_oc=AdlaimjQr_b4O7A_c_Jig2bUT-jy2LU6d7WmS81Ol1mhyv3727Sg8do2JiDY_m5vTDUXhEH34upk3DnnsfshU8ZY&_nc_zt=23&_nc_ht=scontent.fbkk5-5.fna&_nc_gid=1zQeb9gB9EoJjcK3wB8L9g&oh=00_AfmTprqqdVpfHJg0aW6fPdr_ZLtjuoe4xHTFJaaOn1i1zg&oe=6947E561" alt="hero image">
+  <div class="hero-text">
+    <h1>ประวัติ 4 จังหวัด</h1>
+    <p>เรียนรู้เรื่องราวความเป็นมาของแต่ละจังหวัด</p>
+  </div>
+</div>
+
+<section class="history-section">
+  <a href="chiangmai.html" class="card-link">
+    <div class="history-card">
+      <img src="https://blog.bangkokair.com/wp-content/uploads/2023/09/visit-chiang-mai-during-the-rainy-season-1.jpeg" alt="เชียงใหม่">
+      <h3>เชียงใหม่</h3>
+      <p>จังหวัดท่องเที่ยวสำคัญของภาคเหนือ เต็มไปด้วยวัฒนธรรมล้านนา อากาศเย็นสบาย และธรรมชาติสวยงาม</p>
+    </div>
+  </a>
+  <a href="khonkaen.html" class="card-link">
+    <div class="history-card">
+      <img src="https://www.agoda.com/wp-content/uploads/2024/03/Khon-Kaen-2-1-1244x700.jpg" alt="ขอนแก่น">
+      <h3>ขอนแก่น</h3>
+      <p>เมืองใหญ่ของภาคอีสาน มีความเจริญทางการศึกษาและวัฒนธรรมดั้งเดิม</p>
+    </div>
+  </a>
+  <a href="chonburi.html" class="card-link">
+    <div class="history-card">
+      <img src="https://www.agoda.com/wp-content/uploads/2024/04/Panorama-of-top-view-of-Sri-Racha-city-1244x700.jpg" alt="ชลบุรี">
+      <h3>ชลบุรี</h3>
+      <p>เมืองท่องเที่ยวทะเลใกล้กรุงเทพฯ เดินทางง่าย มีกิจกรรมทางน้ำมากมาย</p>
+    </div>
+  </a>
+  <a href="phuket.html" class="card-link">
+    <div class="history-card">
+      <img src="https://img.kapook.com/u/2015/suppaporn/Phuket007.jpg" alt="ภูเก็ต">
+      <h3>ภูเก็ต</h3>
+      <p>เกาะใหญ่ที่สุดในไทย เมืองท่องเที่ยวระดับโลก น้ำทะเลใส หาดสวย อาหารอร่อย</p>
+    </div>
+  </a>
+</section>
+
+<div class="marquee">
+  <marquee behavior="scroll" direction="left" scrollamount="6">
+    ประวัติ 4 จังหวัด — เรียนรู้เรื่องราวความเป็นมาของแต่ละจังหวัด | 
+  เชียงใหม่: เมืองสำคัญของอาณาจักรล้านนา มีประวัติยาวนานกว่า 700 ปี โดดเด่นด้วยวัฒนธรรมล้านนาและเมืองเก่า | 
+  ขอนแก่น: ศูนย์กลางอีสาน ก่อตั้งในสมัยรัตนโกสินทร์ เติบโตจากการค้าและการศึกษา | 
+  ชลบุรี: เมืองชายทะเลและท่าเรือสำคัญ โดดเด่นด้านอุตสาหกรรมและการท่องเที่ยว | 
+  ภูเก็ต: เกาะการค้าดีบุกและเมืองท่านานาชาติ วัฒนธรรมไทย-จีน-มลายู ปัจจุบันเป็นเมืองท่องเที่ยวระดับโลก
+  </marquee>
+</div>
+
+<button onclick="topFunction()" id="topBtn" title="Go to top">↑</button>
+
+<script>
+/* Hamburger */
+function toggleMenu(x){
+  x.classList.toggle("active");
+  const menu = document.getElementById("navMenu");
+  menu.style.display = (menu.style.display==='flex') ? 'none':'flex';
+}
+
+/* Scroll to Top */
+const topBtn = document.getElementById("topBtn");
+window.onscroll = () => { 
+  topBtn.style.display = (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) ? "block" : "none"; 
+}
+function topFunction(){ window.scrollTo({ top:0, behavior:'smooth'}); }
+</script>
+
+<!-- ---------- Image Credits (Floating + Toggle) ---------- -->
+<div class="image-credit" id="creditBox">
+  <p>
+    เครดิตรูปภาพ: Bangkok Airways Blog, Agoda, Kapook
+  </p>
+  <button class="close-credit" onclick="closeCredit()">×</button>
+</div>
+
+<!-- ปุ่มสำหรับเปิดเครดิต -->
+<button class="open-credit" id="openCreditBtn" onclick="openCredit()" style="display:none;">
+  เครดิต
+</button>
+
+<style>
+/* กล่องเครดิต */
+.image-credit {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background:#113743;
+  color:#fff;
+  text-align:center;
+  padding:8px 35px 8px 10px;
+  font-size:12px;
+  opacity:0.9;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-credit p {
+  margin: 0;
+}
+
+/* ปุ่มปิด */
+.close-credit {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #113743;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 18px;
+  text-align: center;
+}
+
+.close-credit:hover {
+  background: #ffdddd;
+}
+
+/* ปุ่มเปิดเครดิต */
+.open-credit {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background:#113743;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  font-size:12px;
+  border-radius:8px;
+  cursor:pointer;
+  opacity:0.9;
+  z-index:2000;
+}
+
+.open-credit:hover {
+  opacity: 1;
+}
+</style>
+
+<script>
+function closeCredit() {
+  document.getElementById("creditBox").style.display = "none";
+  document.getElementById("openCreditBtn").style.display = "block";
+}
+
+function openCredit() {
+  document.getElementById("creditBox").style.display = "flex";
+  document.getElementById("openCreditBtn").style.display = "none";
+}
+</script>
+
+</body>
+</html>
